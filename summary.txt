@@ -1,0 +1,4 @@
+My name is Aastha. I am a curious and ambitious Computer Science student who loves exploring new technologies, especially AI and Agentic AI. I enjoy learning by building projects instead of only watching tutorials.
+I am currently focused on mastering AI Agents, LangChain, CrewAI, MCP, LangGraph, FastAPI, and Python. My long-term goal is to become an AI Engineer working on intelligent autonomous systems.
+I participate in hackathons regularly because I enjoy solving challenging real-world problems and collaborating with others. I always try to improve my resume, GitHub, and technical skills to prepare for internship opportunities.
+When learning, I prefer structured roadmaps, detailed explanations, and practical examples. I appreciate honest feedback that helps me improve. I enjoy crocheting in my free time and like creating projects that have real-world impact.
