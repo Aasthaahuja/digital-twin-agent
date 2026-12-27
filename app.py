@@ -1,3 +1,4 @@
+
 from openai import OpenAI
 from context import TWIN_SYSTEM_PROMPT
 from tools import tools, handle_tool_calls
@@ -15,12 +16,15 @@ dotenv_path = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(dotenv_path, override=True)
 '''
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
+api_key = os.getenv("GROQ_API_KEY")
 
-MODEL_NAME = "llama-3.3-70b-versatile"
+if not api_key:
+    raise ValueError("GROQ_API_KEY not found. Check your .env file.")
+MODEL_NAME = "openai/gpt-oss-120b"
 
 openai = OpenAI(
-    api_key=os.getenv("GROQ_API_KEY"),      # Use OPENAI_API_KEY if that's what your .env contains
+    api_key=api_key,
     base_url="https://api.groq.com/openai/v1"
 )
 
@@ -97,15 +101,23 @@ def chat(message, history):
 # -----------------------------
 if __name__ == "__main__":
 
-    gr.ChatInterface(
-    fn=chat,
-    examples=EXAMPLES,
-    cache_examples=False,
-    title="Digital Twin",
-    description="Talk to my AI twin about my career.",
-    chatbot=gr.Chatbot(show_label=False),
-    ).launch(
+    demo = gr.ChatInterface(
+        fn=chat,
+        examples=EXAMPLES,
+        cache_examples=False,
+        title="Digital Twin",
+        description="Talk to my AI twin about my career.",
+        chatbot=gr.Chatbot(
+            show_label=False,
+            type="messages"
+        ),
+        type="messages",
         css=CSS,
         js=JS,
         theme=gr.themes.Base(),
+    )
+
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 10000))
     )
