@@ -1,53 +1,139 @@
 # 🤖 Digital Twin Agent
 
-An AI-powered Digital Twin built using Large Language Models (LLMs) and Agentic AI patterns. This agent can answer questions as if it were me, using tools and memory.
+An AI-powered personal digital twin that represents my professional profile through an interactive conversational assistant. It uses personalized context, an LLM, and custom tools to answer questions about my background, skills, projects, and career journey.
 
 ## ✨ Features
 
-- 💬 Conversational AI powered by Groq (LLaMA 3.1)
-- 🛠️ Tool use — real-world actions like push notifications
-- 🧠 Persistent memory via summary context
-- 🖥️ Clean chat UI built with Gradio
-- 🔁 Agentic loop — agent decides when to use tools
+- **Interactive AI Chat:** Conversational interface built with Gradio.
+- **Personalized Context:** Uses professional profile information and custom system instructions to generate relevant responses.
+- **LLM Integration:** Powered by Groq API using the `openai/gpt-oss-120b` model.
+- **Agentic Tool Calling:** Supports custom function calling and tool execution through a dedicated tool-handling workflow.
+- **Persistent Context:** Uses profile summaries to maintain relevant personal context.
+- **Push Notifications:** Integrates with Pushover for notifications through custom tools.
+- **Custom UI:** Includes tailored CSS, JavaScript, and example prompts for an improved chat experience.
 
-## 🧱 Tech Stack
+## 🛠️ Tech Stack
 
-- Python 3.12
-- Groq API (LLaMA 3.1 8b)
-- OpenAI-compatible API format
-- Gradio (Chat UI)
-- Pushover (Push notifications)
-- dotenv (API key management)
+| Component | Technology |
+|---|---|
+| Language | Python |
+| Interface | Gradio |
+| LLM | OpenAI GPT-OSS 120B via Groq |
+| API Integration | OpenAI-compatible API |
+| Agent Workflow | Function / Tool Calling |
+| Notifications | Pushover API |
+| Styling | CSS, JavaScript |
 
-## 🚀 How to Run
+## 🏗️ Project Structure
 
-1. Clone the repo
-```bash
-   git clone https://github.com/Aasthaahuja/digital-twin-agent.git
-   cd digital-twin-agent
+```text
+digital-twin-agent/
+│
+├── app.py              # Main application and agent loop
+├── context.py          # Personal context and system prompt
+├── tools.py            # Custom tools and tool-call handling
+├── styles.py           # UI styling and custom components
+├── summary.txt         # Personalized profile summary
+├── linkedin.pdf        # Professional profile information
+├── requirements.txt    # Python dependencies
+├── .gitignore
+└── README.md
 ```
 
-2. Install dependencies
+## ⚙️ How It Works
+
+1. **Context Loading:** The application loads personalized information and constructs a system prompt.
+2. **User Interaction:** Users interact with the digital twin through the Gradio chat interface.
+3. **LLM Processing:** The Groq-hosted language model processes the query using the provided context.
+4. **Tool Selection:** When required, the model generates structured tool calls.
+5. **Tool Execution:** Custom functions execute the requested operations, and their results are returned to the model.
+6. **Response Generation:** The agent generates a conversational response using the available context and tool results.
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
 ```bash
-   pip install -r requirements.txt
+git clone https://github.com/Aasthaahuja/digital-twin-agent.git
+cd digital-twin-agent
 ```
 
-3. Create a `.env` file
-OPENAI_API_KEY=your_groq_api_key_here
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+
 PUSHOVER_USER=your_pushover_user_key
 PUSHOVER_TOKEN=your_pushover_app_token
-
-4. Run the app
-```bash
-   python app.py
 ```
 
-## 🤖 Agentic Patterns Used
+- Get your Groq API key from [Groq Console](https://console.groq.com/keys).
+- Pushover credentials are needed for notification functionality.
 
-- **Tool Use** — Agent decides when to call external tools
-- **Agentic Loop** — Continuous reasoning until task is complete
-- **Memory via Context** — Personal summary injected as system prompt
+Never commit your API keys or `.env` file to GitHub.
 
-## 📚 Course
+### 5. Run the Application
 
-Built as part of the **AI Engineer Agentic Track: The Complete Agent & MCP Course** on Udemy.
+```bash
+python app.py
+```
+
+Open the local Gradio application:
+
+```text
+http://127.0.0.1:7860
+```
+
+## 🔐 Security
+
+- API credentials are managed through environment variables.
+- Sensitive configuration files should be excluded using `.gitignore`.
+- Personal profile documents should be reviewed before making the repository public.
+
+## 🎯 Learning Outcomes
+
+Through this project, I explored:
+
+- Building LLM-powered conversational applications.
+- Designing system prompts with personalized context.
+- Implementing function calling and custom tool execution.
+- Managing multi-step agent interaction loops.
+- Integrating external APIs into AI applications.
+- Building and deploying interactive Python applications.
+
+## 👩‍💻 Author
+
+**Aastha Ahuja**
+
+- GitHub: [@Aasthaahuja](https://github.com/Aasthaahuja)
+- Project: [Digital Twin Agent](https://github.com/Aasthaahuja/digital-twin-agent)
+
+---
+
+*Built as a hands-on exploration of AI agents, LLM integration, and personalized conversational systems.*
